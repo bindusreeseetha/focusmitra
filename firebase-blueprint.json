@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, daily routine, goals, focus preferences, and AI/theme settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "college": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "course": { "type": "string" },
+        "branch": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "semester": { "type": "string" },
+        "wakeTime": { "type": "string" },
+        "sleepTime": { "type": "string" },
+        "collegeStart": { "type": "string" },
+        "collegeEnd": { "type": "string" },
+        "commuteMinutes": { "type": "integer" },
+        "mealTimes": { "type": "string" },
+        "personalTime": { "type": "string" },
+        "goals": { "type": "array" },
+        "focusDurationMinutes": { "type": "integer" },
+        "breakDurationMinutes": { "type": "integer" },
+        "dailyFocusTargetMinutes": { "type": "integer" },
+        "dailyReviewTime": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"] },
+        "remindersEnabled": { "type": "boolean" },
+        "focusCheckInsEnabled": { "type": "boolean" },
+        "reviewRemindersEnabled": { "type": "boolean" },
+        "aiApprovalRequired": { "type": "boolean" },
+        "aiUseHistory": { "type": "boolean" },
+        "onboardingDone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "fullName", "themeMode", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "PlannerActivity": {
+      "title": "PlannerActivity",
+      "description": "A scheduled block inside a user's 24-hour My Day timeline.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date YYYY-MM-DD" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["STUDY", "DSA", "CODING", "PROJECT", "REVISION", "COLLEGE", "COMMUTE", "MEAL", "BREAK", "SLEEP", "PERSONAL", "EXERCISE", "ASSIGNMENT", "FREE_TIME", "PLANNING", "OTHER"] },
+        "startMinute": { "type": "integer" },
+        "endMinute": { "type": "integer" },
+        "plannedMinutes": { "type": "integer" },
+        "actualMinutes": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "status": { "type": "string", "enum": ["PLANNED", "IN_PROGRESS", "COMPLETED", "SKIPPED", "RESCHEDULED"] },
+        "commitmentType": { "type": "string", "enum": ["FIXED", "FLEXIBLE", "FREE"] },
+        "aiPlanned": { "type": "boolean" },
+        "aiExplanation": { "type": "string" },
+        "checklist": { "type": "array" },
+        "completedChecklist": { "type": "array" },
+        "subjectName": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "dateKey", "title", "category", "startMinute", "endMinute", "plannedMinutes", "actualMinutes", "priority", "status", "commitmentType", "aiPlanned", "createdAt", "updatedAt"]
+    },
+    "ScheduleProposal": {
+      "title": "ScheduleProposal",
+      "description": "AI-generated schedule proposal pending explicit user approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "title": { "type": "string" },
+        "explanation": { "type": "string" },
+        "conflictWarning": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "DISCARDED"] },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "dateKey", "title", "status", "items", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Timestamp-backed focus tracking session linked to an activity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "activityId": { "type": "string" },
+        "activityTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "startedAtMs": { "type": "integer" },
+        "endedAtMs": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["RUNNING", "PAUSED", "COMPLETED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "dateKey", "activityTitle", "category", "startedAtMs", "endedAtMs", "durationMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "DistractionLog": {
+      "title": "DistractionLog",
+      "description": "Explicitly logged user distraction event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "activityId": { "type": "string" },
+        "activityTitle": { "type": "string" },
+        "category": { "type": "string", "enum": ["PHONE", "CONVERSATION", "UNEXPECTED_WORK", "TIREDNESS", "OTHER"] },
+        "durationMinutes": { "type": "integer" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "dateKey", "category", "durationMinutes", "createdAt", "updatedAt"]
+    },
+    "StudySubject": {
+      "title": "StudySubject",
+      "description": "User's study subject card in the Study Planner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryKey": { "type": "string" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "topicCount": { "type": "integer" },
+        "completedCount": { "type": "integer" },
+        "latestActivity": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "priority", "topicCount", "completedCount", "createdAt", "updatedAt"]
+    },
+    "StudyRecord": {
+      "title": "StudyRecord",
+      "description": "Detailed learning log entry for a topic and resource.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "topicName": { "type": "string" },
+        "resourceName": { "type": "string" },
+        "resourceUrl": { "type": "string" },
+        "plannedMinutes": { "type": "integer" },
+        "actualMinutes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "problemsSolved": { "type": "integer" },
+        "leetcodeUrl": { "type": "string" },
+        "understandingRating": { "type": "integer" },
+        "revisionRequired": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "LEARNING", "PRACTICED", "UNDERSTOOD"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "dateKey", "subjectName", "topicName", "understandingRating", "revisionRequired", "status", "createdAt", "updatedAt"]
+    },
+    "DailyReviewRecord": {
+      "title": "DailyReviewRecord",
+      "description": "Evening reflection responses and AI-generated daily conclusion.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "completedReflection": { "type": "string" },
+        "difficultReflection": { "type": "string" },
+        "postponedReason": { "type": "string" },
+        "focusRating": { "type": "string", "enum": ["GREAT", "GOOD", "OKAY", "TOUGH"] },
+        "dsaTimeEnough": { "type": "string", "enum": ["YES", "PARTIALLY", "NO"] },
+        "improveTomorrow": { "type": "string" },
+        "aiSummary": { "type": "string" },
+        "aiTomorrowSuggestions": { "type": "array" },
+        "aiGenerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "dateKey", "focusRating", "dsaTimeEnough", "aiGenerated", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/PlannerActivity" },
+      "description": "User's 24-hour My Day timeline activities."
+    },
+    "/users/{userId}/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/ScheduleProposal" },
+      "description": "AI schedule proposals awaiting approval."
+    },
+    "/users/{userId}/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Recorded focus timer sessions."
+    },
+    "/users/{userId}/distractions/{distractionId}": {
+      "schema": { "$ref": "#/entities/DistractionLog" },
+      "description": "Explicitly logged distractions."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/StudySubject" },
+      "description": "Study Planner subjects."
+    },
+    "/users/{userId}/studyRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/StudyRecord" },
+      "description": "Detailed learning records."
+    },
+    "/users/{userId}/dailyReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/DailyReviewRecord" },
+      "description": "Evening reflections and AI daily summaries."
+    }
+  }
+}

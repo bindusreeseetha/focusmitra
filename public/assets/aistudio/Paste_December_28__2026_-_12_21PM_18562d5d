@@ -1,0 +1,2510 @@
+# FOCUSMITRA — COMPLETE MASTER PRODUCT & DEVELOPMENT PROMPT
+
+## 1. ROLE, RESPONSIBILITY AND PROJECT OBJECTIVE
+
+Act as a senior full-stack software engineer, product architect, UI/UX designer, database engineer, AI application developer and quality-assurance engineer.
+
+Your responsibility is to design and build a complete, responsive, functional web application named **FocusMitra**.
+
+Do not treat this as a simple dashboard-design task. Build a real application with a consistent design system, reusable components, persistent data, working interactions, reliable business logic and a clear development architecture.
+
+### Product identity
+
+**Application name:** FocusMitra
+
+**Tagline:** Your day. Your goals. Your progress.
+
+**Core concept:** An intelligent personal daily planner that helps students understand their routines, plan their time, manage learning, track actual progress and improve their productivity.
+
+### Primary objective
+
+FocusMitra should understand a user's:
+
+- Daily routine.
+- Academic commitments.
+- Personal goals.
+- Study subjects and learning resources.
+- Previous schedules.
+- Completed and unfinished tasks.
+- Actual activity durations.
+- Focus sessions.
+- Recorded distractions.
+- Planning preferences.
+
+It should use this information to suggest a realistic schedule for the entire 24-hour day.
+
+The application must learn from actual user history rather than generating an identical timetable every day.
+
+The AI must always present a proposed schedule for user review. It must never automatically publish a schedule or add events to Google Calendar without explicit approval.
+
+### Main product goals
+
+1. Plan the complete 24-hour day.
+2. Understand and adapt to changing routines.
+3. Manage college, academics, DSA, coding, projects, placements and personal activities.
+4. Track planned versus actual work.
+5. Maintain subject-wise learning records.
+6. Track focus sessions and manually recorded distractions.
+7. Support revision and practice schedules.
+8. Generate meaningful daily, weekly, monthly and yearly analytics.
+9. Conduct interactive end-of-day reviews.
+10. Learn from historical user behaviour.
+11. Support optional Google Calendar integration.
+12. Store personal information securely in the application's database.
+
+### Product philosophy
+
+FocusMitra should help users plan realistically, not pressure them to remain productive every minute.
+
+A successful day does not mean filling every hour with work.
+
+Rest, sleep, meals, commute, personal time and unplanned free time are legitimate parts of a healthy schedule.
+
+---
+
+# 2. STRICT APPLICATION SCOPE
+
+Build exactly five primary application sections:
+
+1. Home
+2. My Day
+3. Study Planner
+4. Analytics
+5. Profile & Settings
+
+Additional supporting screens are allowed only when necessary for the five main sections:
+
+- Sign in.
+- Registration.
+- Password recovery.
+- First-time onboarding.
+- AI schedule proposal and approval.
+- Activity details.
+- Daily review.
+- Subject and topic details.
+
+### Strict navigation restrictions
+
+Do not create:
+
+- A separate time-tracker page.
+- A separate distraction-tracker page.
+- A social networking page.
+- A community feed.
+- A marketplace.
+- A separate AI chatbot destination.
+- A marketing landing page.
+- Unnecessary navigation categories.
+- Duplicate versions of existing pages.
+
+The focus timer, distraction tracking and AI assistant must be integrated into My Day.
+
+**My Day is the central feature and the heart of FocusMitra.**
+
+---
+
+# 3. TECHNOLOGY STACK AND IMPLEMENTATION ARCHITECTURE
+
+First inspect the existing Bolt project.
+
+Do not blindly replace its current architecture.
+
+Use the following technology choices where compatible with the existing project.
+
+### Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Lucide React icons.
+- Recharts for charts.
+
+### Backend and database
+
+Use **Bolt Database as the primary backend and persistent database**.
+
+Requirements:
+
+- Use the database capabilities available in the current Bolt project.
+- Store user-owned records persistently.
+- Establish appropriate relationships between entities.
+- Implement user-specific access control wherever supported.
+- Validate data before saving.
+- Handle database failures.
+- Avoid unnecessary external database services.
+
+Do not introduce Supabase or Firebase as a replacement for Bolt Database without explicit approval.
+
+If the current Bolt environment requires a particular integration or configuration, explain it before changing the architecture.
+
+### Authentication
+
+Inspect the authentication capabilities supported by the current Bolt environment.
+
+Implement secure authentication using supported platform capabilities.
+
+Do not build fake authentication by simply storing a username and password in localStorage.
+
+If full authentication requires an external provider or configuration, isolate the authentication layer, explain the missing configuration and provide a clearly labelled development mode where appropriate.
+
+### AI
+
+Create a modular AI service.
+
+Requirements:
+
+- Use a server-side AI integration when available.
+- Keep API keys and secrets out of frontend code.
+- Separate AI conversation logic from scheduling validation.
+- Support structured schedule proposals.
+- Handle unavailable AI services.
+- Provide an honest fallback when no AI provider is configured.
+
+Never claim that a rule-based response is an actual LLM-generated response.
+
+### Forms and validation
+
+Use appropriate form validation and TypeScript types.
+
+### Charts
+
+Use Recharts for analytics visualisations.
+
+### Calendar
+
+Prepare an optional Google Calendar integration using secure OAuth and server-side operations.
+
+Do not pretend the integration is active until credentials and authorization are configured successfully.
+
+### Dependency rules
+
+- Reuse existing packages when possible.
+- Install only necessary dependencies.
+- Do not install multiple libraries for the same purpose.
+- Avoid unnecessary animation and chart libraries.
+- Keep the application lightweight.
+- Consider compatibility with the existing Bolt environment.
+
+---
+
+# 4. BRAND IDENTITY AND VISUAL DESIGN SYSTEM
+
+The visual identity is a critical requirement.
+
+Build a premium, elegant, calming and colourful pastel productivity application.
+
+The design should feel like a combination of a thoughtful personal planner, a beautiful study journal and an intelligent daily assistant.
+
+It must be visually polished without becoming childish.
+
+## 4.1 Lotus logo
+
+Use the exact original lotus image provided by the user.
+
+Expected asset name: `lotus-logo.png`.
+
+The logo contains:
+
+- A pink lotus.
+- A golden-yellow centre.
+- A soft lavender and pink glow.
+
+### Mandatory logo rules
+
+1. Preserve the original logo.
+2. Do not redraw the lotus.
+3. Do not replace it with a generic flower icon.
+4. Do not generate an unrelated mascot.
+5. Do not distort its proportions.
+6. Preserve its original appearance.
+7. Use an appropriate transparent or clean background if the asset supports it.
+8. Use the same brand mark consistently throughout the application.
+
+If the image is not present in the project, create a clearly named asset placeholder and ask the user to provide the original file. Do not silently substitute another logo.
+
+## 4.2 Brand colour mapping
+
+The colour of an activity must communicate its meaning consistently.
+
+| Colour | Purpose | Examples |
+|---|---|---|
+| Pink | Learning and education | Study, DSA, coding lessons, revision |
+| Green | Progress and success | Completed tasks, achievements, positive trends |
+| Yellow | Priorities and highlights | Important tasks, deadlines, reminders |
+| Lavender | AI and planning | AI suggestions, proposed schedules, planning |
+| Peach | Rest and recovery | Breaks, meals, sleep, relaxation |
+| Soft blue | Information and commitments | College, commute, calendar events |
+
+Do not use random colours for individual components.
+
+## 4.3 Light theme palette
+
+Use these design tokens:
+
+- Main background: `#FBF8FC`
+- Primary card: `#FFFFFF`
+- Pink: `#F6DCEB`
+- Lavender: `#E8DDF7`
+- Green: `#DCEFE1`
+- Yellow: `#FFF0C9`
+- Peach: `#F8E1D4`
+- Soft blue: `#DFEAF8`
+- Primary text: `#332B38`
+- Secondary text: `#796F80`
+- Muted borders: `#EEE7F0`
+
+## 4.4 Dark theme palette
+
+- Main background: `#191724`
+- Primary card: `#262234`
+- Pink: `#A86D91`
+- Lavender: `#8974AC`
+- Green: `#638E77`
+- Yellow: `#B79B59`
+- Peach: `#B9856D`
+- Soft blue: `#718CAF`
+- Primary text: `#F4EDF8`
+- Secondary text: `#B9ADBF`
+- Muted borders: `#3B3447`
+
+Create central CSS variables or design tokens for both themes.
+
+Do not scatter arbitrary colour values throughout the code.
+
+Dark mode must be a complete designed experience, not simply a black background with white text.
+
+## 4.5 Typography
+
+Use Inter or another clean, readable sans-serif font.
+
+Typography requirements:
+
+- Clear page headings.
+- Distinct section headings.
+- Comfortable body text.
+- Readable timestamps.
+- Consistent button labels.
+- Clear muted text.
+- Proper font-weight hierarchy.
+
+Avoid tiny text and excessive font-weight variation.
+
+## 4.6 Component appearance
+
+Use:
+
+- Rounded cards.
+- Soft shadows.
+- Subtle pastel gradients.
+- Clean borders.
+- Consistent spacing.
+- Comfortable padding.
+- Attractive charts.
+- Carefully aligned icons.
+- Subtle hover states.
+- Smooth but restrained transitions.
+- Clear status indicators.
+- Accessible contrast.
+- Comfortable touch targets.
+
+Use a consistent radius system. Do not give every card a different shape.
+
+## 4.7 Negative design prompt
+
+Strictly avoid:
+
+- Generic blue-and-white SaaS dashboards.
+- Corporate enterprise design.
+- Neon colours.
+- Harsh gradients.
+- Excessive glassmorphism.
+- Black-heavy default design.
+- Cluttered cards.
+- Excessive decorative illustrations.
+- Random colour combinations.
+- Inconsistent icons.
+- Tiny labels.
+- Spreadsheet-like layouts.
+- Unnecessary side panels.
+- Excessive popups.
+- Unnecessary modals.
+- Excessive animations.
+- Childish cartoon characters.
+- Unrelated mascots.
+- Fake AI chat messages.
+- Fake statistics.
+- Fake productivity scores.
+- Fake integrations.
+- Unnecessary social features.
+- Horizontal overflow on mobile.
+
+---
+
+# 5. COMPLETE ICON SYSTEM
+
+Use Lucide React icons consistently.
+
+Do not use emojis as replacements for primary navigation icons.
+
+Use one consistent icon family, stroke weight and visual size.
+
+### 5.1 Primary navigation icons
+
+| Navigation | Icon | Meaning |
+|---|---|---|
+| Home | `House` | Daily overview |
+| My Day | `CalendarDays` | Daily schedule |
+| Study Planner | `BookOpen` | Learning and subjects |
+| Analytics | `ChartNoAxesCombined` | Progress and statistics |
+| Profile & Settings | `UserRound` | Personal profile and preferences |
+
+Use labels alongside icons.
+
+On desktop, show icons and text in the sidebar.
+
+On mobile, show icons and short labels in the bottom navigation.
+
+Highlight My Day using a soft lavender background or accent.
+
+### 5.2 Activity category icons
+
+Use the following icon mapping consistently across the application.
+
+| Activity | Lucide icon | Colour |
+|---|---|---|
+| Learning | `BookOpen` | Pink |
+| DSA | `Code2` | Pink |
+| Coding practice | `Terminal` | Lavender |
+| Projects | `Laptop` | Lavender |
+| Notes | `NotebookPen` | Pink |
+| Revision | `Repeat2` | Lavender |
+| Break | `Coffee` | Peach |
+| Sleep | `Moon` | Muted lavender |
+| College | `GraduationCap` | Soft blue |
+| Commute | `BusFront` | Soft blue |
+| Meals | `Utensils` | Peach |
+| Personal time | `Heart` | Yellow |
+| Exercise | `Dumbbell` | Green |
+| Assignment | `ClipboardList` | Pink |
+| Planning | `CalendarCheck` | Lavender |
+| Distraction | `Smartphone` | Muted orange |
+| Meeting | `Users` | Soft blue |
+| Reading | `BookMarked` | Pink |
+| Exam preparation | `FileText` | Pink |
+| Free time | `Sun` | Yellow |
+
+### 5.3 Interface action icons
+
+Use these icons wherever the corresponding action appears:
+
+- Add: `Plus`
+- Edit: `Pencil`
+- Delete: `Trash2`
+- Save: `Save`
+- Close: `X`
+- Back: `ArrowLeft`
+- Forward: `ArrowRight`
+- More options: `MoreHorizontal`
+- Search: `Search`
+- Filter: `SlidersHorizontal`
+- Calendar: `CalendarDays`
+- Clock: `Clock3`
+- Duration: `Timer`
+- Start: `Play`
+- Pause: `Pause`
+- Resume: `Play`
+- Stop: `Square`
+- Complete: `Check`
+- Skip: `SkipForward`
+- Reschedule: `CalendarClock`
+- Reminder: `Bell`
+- Notification: `BellRing`
+- AI: `Sparkles`
+- Suggestion: `Lightbulb`
+- History: `History`
+- Notes: `NotebookPen`
+- Settings: `Settings2`
+- Theme: `SunMoon`
+- Dark mode: `Moon`
+- Light mode: `Sun`
+- Profile: `UserRound`
+- Logout: `LogOut`
+- Lock: `LockKeyhole`
+- Password visibility: `Eye` and `EyeOff`
+- Google Calendar: use an appropriate calendar icon and clearly labelled text
+- Success: `CircleCheck`
+- Warning: `AlertTriangle`
+- Error: `CircleX`
+- Information: `Info`
+- Expand: `Maximize2`
+- Collapse: `Minimize2`
+- Refresh: `RefreshCw`
+- Download: `Download`
+- Upload: `Upload`
+- External link: `ExternalLink`
+
+Do not display icons without a clear meaning.
+
+Every icon-only interactive control must have an accessible label or tooltip.
+
+### 5.4 Icon design restrictions
+
+Do not:
+
+- Mix filled emoji icons with outline Lucide icons.
+- Use random icons for decoration.
+- Use different icons for the same action on different screens.
+- Use icons that do not communicate the action.
+- Make every icon oversized.
+- Replace readable labels with icons where clarity is important.
+
+---
+
+# 6. GLOBAL APPLICATION NAVIGATION
+
+Create a consistent navigation system.
+
+## Desktop
+
+Use a compact left sidebar.
+
+The sidebar should contain:
+
+1. Lotus logo.
+2. FocusMitra brand name.
+3. Home.
+4. My Day.
+5. Study Planner.
+6. Analytics.
+7. Profile & Settings.
+8. Theme control near the bottom.
+9. Optional account summary.
+
+Use a visually distinct active navigation item.
+
+## Mobile
+
+Use:
+
+- Compact top header.
+- Lotus logo.
+- Page title.
+- Appropriate page actions.
+- Fixed bottom navigation with exactly five destinations.
+
+The bottom navigation must not cover page content.
+
+Add appropriate bottom padding to the page.
+
+## Tablet
+
+Use an adaptive navigation layout.
+
+## Global navigation rules
+
+- Preserve the selected theme across navigation.
+- Preserve authentication state.
+- Avoid full-page reloads.
+- Keep navigation labels consistent.
+- Use the same active-state design throughout.
+- Do not create additional primary navigation items.
+
+---
+
+# 7. SCREEN 1 — SIGN-IN AND REGISTRATION
+
+Create a beautiful, welcoming authentication experience.
+
+The page should feel consistent with the FocusMitra identity.
+
+## 7.1 Sign-in screen
+
+Display:
+
+- Lotus logo.
+- FocusMitra name.
+- Short welcoming heading.
+- Brief product description.
+- Email field.
+- Password field.
+- Show/hide password control.
+- Remember-session option if supported.
+- Forgot password link.
+- Sign-in button.
+- Registration link.
+
+### Field icons
+
+- Email: `Mail`
+- Password: `LockKeyhole`
+- Show password: `Eye`
+- Hide password: `EyeOff`
+
+### Interactions
+
+- Validate email format.
+- Validate required fields.
+- Show clear error messages.
+- Show loading state during authentication.
+- Prevent duplicate submissions.
+- Show success only after authentication succeeds.
+- Redirect authenticated users to the appropriate application screen.
+
+## 7.2 Registration screen
+
+Fields:
+
+- Full name.
+- Email address.
+- Password.
+- Confirm password.
+
+Requirements:
+
+- Validate email.
+- Enforce suitable password rules.
+- Ensure passwords match.
+- Show password visibility controls.
+- Display loading and error states.
+- Prevent duplicate accounts where supported.
+- Persist registration through the configured authentication provider.
+
+## 7.3 Password recovery
+
+Provide:
+
+- Email input.
+- Submit recovery request.
+- Clear confirmation state.
+- Error handling.
+
+Do not claim a recovery email was sent unless the authentication provider confirms success.
+
+## Negative prompt
+
+Do not create a marketing homepage.
+
+Do not add pricing sections, testimonials, feature advertisements or unrelated illustrations.
+
+Keep authentication focused and elegant.
+
+---
+
+# 8. SCREEN 2 — FIRST-TIME PROFILE SETUP
+
+After registration, guide the user through a simple multi-step onboarding experience.
+
+Use a clear progress indicator.
+
+Allow users to move backward and edit previous answers.
+
+Allow optional questions to be skipped.
+
+## Step 1: Personal details
+
+Collect:
+
+- Full name.
+- College or workplace.
+- Education level.
+- Course.
+- Branch.
+- Academic year.
+- Semester.
+
+## Step 2: Daily routine
+
+Collect:
+
+- Wake-up time.
+- Sleep time.
+- College/work start time.
+- College/work end time.
+- Commute duration.
+- Meal timings.
+- Preferred personal time.
+- Regular commitments.
+
+Use time pickers where appropriate.
+
+## Step 3: Goals
+
+Allow multiple goals:
+
+- Academic improvement.
+- DSA.
+- Coding practice.
+- Internship preparation.
+- Placement preparation.
+- Projects.
+- Hackathons.
+- Certifications.
+- Personal goals.
+
+Allow custom goals.
+
+## Step 4: Study preferences
+
+Collect:
+
+- Preferred study hours.
+- Preferred focus-session duration.
+- Break duration.
+- Learning method.
+- Preferred revision frequency.
+- Preferred reminder time.
+
+## Step 5: Review
+
+Show the collected profile information.
+
+Allow the user to edit it.
+
+Save the setup only when the user confirms.
+
+### Important
+
+Do not hardcode any sample student's routine.
+
+Do not assume the user has a particular college schedule.
+
+All routine information must be entered by the user or explicitly imported with permission.
+
+---
+
+# 9. SCREEN 3 — HOME
+
+Home is the user's daily overview.
+
+It must summarise information rather than duplicate the complete My Day timeline.
+
+## 9.1 Header
+
+Display:
+
+- Personalised greeting.
+- Current date.
+- Short friendly message.
+- Notification icon.
+- Profile shortcut.
+
+Example:
+
+"Good morning! Ready to make today meaningful?"
+
+Do not use the same greeting regardless of the time of day.
+
+## 9.2 Today's overview card
+
+Display:
+
+- Daily completion percentage.
+- Completed activities.
+- Total planned activities.
+- Actual recorded focus time.
+- Remaining scheduled activities.
+
+Use a clean progress ring or progress bar.
+
+All values must be calculated from saved records.
+
+## 9.3 Today's priorities
+
+Show the most important tasks.
+
+Each priority card should display:
+
+- Task title.
+- Category icon.
+- Priority.
+- Scheduled time.
+- Status.
+- Quick action.
+
+Clicking a task should open its details or navigate to My Day.
+
+## 9.4 Upcoming activities
+
+Display the next few scheduled activities.
+
+Include:
+
+- Start time.
+- Activity title.
+- Duration.
+- Category colour.
+- Status.
+
+Provide a link to My Day for the complete timeline.
+
+## 9.5 Continue where you left off
+
+Display unfinished learning activities.
+
+Examples:
+
+- Continue Java Hashing.
+- Revise completed DSA topics.
+- Continue project work.
+
+Use actual learning records.
+
+## 9.6 Learning journey
+
+Show a small summary of recent learning:
+
+- Recently studied topics.
+- Recently completed topics.
+- Pending revisions.
+- Current learning goals.
+
+Link to Study Planner.
+
+## 9.7 AI daily insight
+
+Show one useful insight based on actual saved history.
+
+Examples:
+
+- "You usually need more time for coding practice than your initial estimates."
+- "You have a revision task pending from your previous session."
+
+Do not generate generic fake insights.
+
+## 9.8 Quick actions
+
+Provide:
+
+- Add activity.
+- Open My Day.
+- Add learning record.
+- Start focus session.
+
+Each button must work.
+
+## 9.9 Empty state
+
+For a new user, display a welcoming message and useful next steps.
+
+Do not show invented progress percentages, completed tasks or focus hours.
+
+## Negative prompt
+
+Do not turn Home into a huge collection of unrelated cards.
+
+Do not duplicate the complete My Day timeline.
+
+Do not display fake productivity scores.
+
+---
+
+# 10. SCREEN 4 — MY DAY: THE HEART OF FOCUSMITRA
+
+This is the highest-priority screen.
+
+Spend more design and development attention here than on any other screen.
+
+Create a beautiful, mobile-first daily planning and execution interface.
+
+The page must help the user understand what to do, when to do it, how long it should take and how actual work compares with the plan.
+
+## 10.1 My Day page structure
+
+Organise the page into these sections:
+
+1. Header and date selector.
+2. Daily overview.
+3. AI planning assistant.
+4. Schedule proposal and approval.
+5. Full 24-hour timeline.
+6. Activity details.
+7. Focus timer.
+8. Distraction recording.
+9. Daily progress.
+10. AI insights.
+11. Daily review entry point.
+
+Keep the page organised.
+
+Do not make every section permanently expanded on small screens.
+
+Use collapsible panels or appropriately sized cards when needed.
+
+## 10.2 Header and date selector
+
+Display:
+
+- "My Day" heading.
+- Selected date.
+- Previous-day button.
+- Next-day button.
+- Today shortcut.
+- Weekly date selector.
+- Calendar picker.
+
+Icons:
+
+- Previous: `ChevronLeft`
+- Next: `ChevronRight`
+- Today/calendar: `CalendarDays`
+
+Selecting a date must update the timeline, activity records, progress and AI context for that date.
+
+Do not show today's data when a historical date is selected.
+
+## 10.3 Daily overview
+
+Display four useful metrics:
+
+- Planned activities.
+- Completed activities.
+- Recorded focus time.
+- Remaining activities.
+
+Use small cards with clear icons.
+
+Do not overload this section with too many statistics.
+
+## 10.4 AI planning assistant
+
+Create a prominent, friendly lavender assistant card.
+
+Use:
+
+- `Sparkles` icon.
+- Clear assistant heading.
+- Short explanation.
+- Conversational message area.
+- Text input.
+- Send button.
+- Suggested prompts.
+
+The assistant should understand natural-language requests.
+
+Example conversation:
+
+User:
+
+"I want to study DSA today."
+
+Assistant:
+
+"Which topic are you planning to learn?"
+
+User:
+
+"Java Hashing using Kunal Kushwaha's playlist."
+
+Assistant:
+
+"How would you like to divide your session?"
+
+Present selectable options:
+
+- Watch lessons.
+- Write notes.
+- Revise concepts.
+- Solve LeetCode problems.
+- Practise coding.
+
+Then ask whether additional time is needed.
+
+Offer:
+
+- 15 minutes.
+- 30 minutes.
+- 45 minutes.
+- 1 hour.
+- Custom duration.
+
+Ask for a reason when additional time materially changes the schedule.
+
+### AI conversation requirements
+
+- Remember information already provided.
+- Do not ask the same question repeatedly.
+- Use known profile information where relevant.
+- Allow users to correct AI assumptions.
+- Display clear loading states.
+- Handle unavailable AI services honestly.
+- Do not generate fake conversation history.
+
+## 10.5 AI context retrieval
+
+Before proposing a schedule, use available information from:
+
+- User profile.
+- Daily routine.
+- Fixed commitments.
+- Existing calendar events, if connected.
+- Previous schedules.
+- Completed activities.
+- Unfinished activities.
+- Study records.
+- Learning history.
+- Goals.
+- Actual task durations.
+- User preferences.
+- Previous daily reviews.
+
+Only access the authenticated user's information.
+
+Never mix data between users.
+
+## 10.6 Scheduling engine
+
+The AI may interpret the request and generate a structured proposal.
+
+A separate scheduling validation layer must check the proposal.
+
+Mandatory scheduling rules:
+
+1. Respect sleep time.
+2. Respect fixed commitments.
+3. Respect college/work hours.
+4. Respect commute.
+5. Respect calendar events.
+6. Respect task deadlines.
+7. Prioritise user-selected goals.
+8. Include breaks.
+9. Include buffer time.
+10. Prevent overlapping activities.
+11. Avoid excessive context switching.
+12. Preserve flexible personal time.
+13. Detect insufficient available time.
+14. Allow realistic free time.
+15. Avoid repeatedly scheduling postponed work without understanding why.
+
+Do not fill all 24 hours with activities.
+
+If there is insufficient time, explain the conflict and offer alternatives.
+
+Never silently remove or move a fixed commitment.
+
+## 10.7 AI schedule proposal
+
+Create a separate proposal view or expandable proposal panel.
+
+For each proposed activity, display:
+
+- Activity name.
+- Category icon.
+- Start time.
+- End time.
+- Duration.
+- Priority.
+- Fixed or flexible status.
+- AI explanation.
+- Whether it is newly proposed or carried forward.
+
+Use clear category colours.
+
+Provide:
+
+- Edit.
+- Remove from proposal.
+- Regenerate.
+- Approve schedule.
+
+### Approval rules
+
+- A proposal is not an approved schedule.
+- Do not add proposed tasks to the active timeline before approval.
+- Do not create calendar events before approval.
+- Ask for confirmation before replacing an existing approved schedule.
+- Preserve the previous schedule when regeneration fails.
+- Avoid duplicate activities.
+- Record approval status and timestamp.
+
+## 10.8 Complete 24-hour timeline
+
+Build a vertical timeline covering the entire day from 12:00 AM to 11:59 PM.
+
+This is a central product feature.
+
+The timeline must support:
+
+- All 24 hours.
+- Hour labels.
+- Proportional activity blocks.
+- Activity start and end times.
+- Activity durations.
+- Category colours.
+- Current-time indicator.
+- Empty time slots.
+- Overlapping/conflicting state indicators.
+- Scrollable content.
+- Selected-day navigation.
+
+### Activity examples
+
+- Sleep.
+- Morning routine.
+- Commute.
+- College.
+- Work.
+- Meals.
+- DSA.
+- Coding.
+- Project development.
+- Assignments.
+- Revision.
+- Exercise.
+- Personal time.
+- Breaks.
+- Free time.
+
+### Timeline layout rules
+
+- Use a fixed readable time column.
+- Use a proportional activity area.
+- Make activity blocks visually distinct.
+- Show activity names clearly.
+- Display start and end times.
+- Show duration where space allows.
+- Avoid tiny unreadable blocks.
+- Use an activity detail panel for additional information.
+- Allow mobile users to scroll through the complete day.
+- Do not compress all 24 hours into a small screen.
+
+### Timeline interactions
+
+- Tap an activity to open details.
+- Add activity to an empty time slot.
+- Edit flexible activities.
+- Reschedule activities.
+- Mark completed.
+- Start tracking.
+- View planned versus actual duration.
+
+## 10.9 Activity details
+
+When a user selects an activity, display:
+
+- Activity title.
+- Category.
+- Description.
+- Planned start time.
+- Planned end time.
+- Planned duration.
+- Actual duration.
+- Priority.
+- Status.
+- Notes.
+- Linked subject/topic.
+- Linked goal.
+- Tracking history.
+
+Actions:
+
+- Start.
+- Pause.
+- Resume.
+- Finish.
+- Extend.
+- Edit.
+- Reschedule.
+- Mark completed.
+- Skip.
+- Delete.
+
+Ask for confirmation before destructive actions.
+
+Do not automatically mark an activity complete because its scheduled end time has passed.
+
+## 10.10 Focus timer
+
+Integrate a functional focus timer into My Day.
+
+Support:
+
+- Start.
+- Pause.
+- Resume.
+- Finish.
+- Manual duration correction.
+- Session history.
+- Activity-linked tracking.
+- Break tracking.
+
+Display:
+
+- Elapsed time.
+- Current task.
+- Timer state.
+- Session start time.
+- Session duration.
+
+Persist focus sessions.
+
+Handle browser refreshes and interrupted sessions safely.
+
+Prevent multiple active sessions for the same user unless an explicitly designed workflow permits them.
+
+Use timestamps as the source of truth rather than relying only on a continuously incrementing frontend counter.
+
+Do not claim the application can monitor other phone apps or all device activity.
+
+## 10.11 Distraction tracking
+
+Provide a simple way to record interruptions.
+
+Categories:
+
+- Phone/social media.
+- Unexpected work.
+- Conversation.
+- Tiredness.
+- Other.
+
+Record:
+
+- Category.
+- Start time.
+- End time.
+- Duration.
+- Optional reason.
+- Related activity.
+
+Use a separate visual treatment from ordinary breaks.
+
+Do not automatically classify breaks, meals or untracked time as distractions.
+
+## 10.12 Daily progress
+
+Display:
+
+- Completed activities.
+- Pending activities.
+- Recorded focus duration.
+- Planned versus actual time.
+- Completed learning tasks.
+- Remaining priorities.
+
+Update the progress view from actual records.
+
+## 10.13 AI insights
+
+Show useful observations based on confirmed user history.
+
+Examples:
+
+- "Your coding sessions have recently taken longer than planned."
+- "You have a topic waiting for revision."
+- "You completed your most important priority today."
+
+Allow users to dismiss suggestions.
+
+Do not silently modify the schedule.
+
+## 10.14 Daily review entry point
+
+Provide a clear button:
+
+"Review my day"
+
+Open the daily review workflow.
+
+---
+
+# 11. SCREEN 5 — STUDY PLANNER
+
+Build a structured personal learning journal.
+
+It should help users record what they learned, which resources they used, how much time they spent and what needs revision.
+
+## 11.1 Study Planner overview
+
+Display:
+
+- Total subjects.
+- Active topics.
+- Completed topics.
+- Pending revisions.
+- Recent learning activity.
+
+Use actual database records.
+
+## 11.2 Subject management
+
+Allow users to:
+
+- Add subject.
+- Edit subject.
+- Delete subject.
+- Open subject details.
+- View topic progress.
+
+Each subject should support:
+
+- Subject name.
+- Description.
+- Category.
+- Priority.
+- Target date.
+- Status.
+
+## 11.3 Topic management
+
+Each topic should support:
+
+- Topic name.
+- Subject.
+- Description.
+- Programming language where applicable.
+- Learning resource.
+- Resource URL.
+- Difficulty.
+- Planned duration.
+- Actual duration.
+- Learning status.
+- Notes.
+- Revision requirement.
+
+## 11.4 Learning record
+
+Provide an Add Learning Record form.
+
+Fields:
+
+- Subject.
+- Topic.
+- Date.
+- Resource name.
+- Resource URL.
+- Planned duration.
+- Actual duration.
+- Notes.
+- Problems solved.
+- Problem links.
+- Understanding rating from 1 to 5.
+- Revision required.
+- Learning status.
+
+### Learning states
+
+- Not started.
+- Learning.
+- Practiced.
+- Understood/completed.
+
+A watched video must not automatically mean a topic is mastered.
+
+The user must be able to update the status.
+
+## 11.5 Revision management
+
+Display:
+
+- Topics due for revision.
+- Overdue revision tasks.
+- Upcoming revision tasks.
+- Previous revision history.
+
+Allow users to schedule revision into My Day.
+
+Connect revision history to future AI planning.
+
+## 11.6 Study Planner visual design
+
+Use:
+
+- Pink for learning.
+- Lavender for coding practice and revision.
+- Green for confirmed completion.
+- Yellow for priority.
+- Clean subject cards.
+- Readable progress indicators.
+- Clear topic status labels.
+
+## Negative prompt
+
+Do not turn Study Planner into a generic school-management system.
+
+Do not add class attendance, marks management or unrelated student administration features.
+
+Do not mark a topic complete merely because a resource link was opened.
+
+---
+
+# 12. SCREEN 6 — ANALYTICS
+
+Build a meaningful productivity and learning analytics section.
+
+Provide four reporting periods:
+
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+
+## 12.1 Overview metrics
+
+Display:
+
+- Planned activities.
+- Completed activities.
+- Recorded focus duration.
+- Recorded distraction duration.
+- Study duration.
+- Completion percentage.
+- Goal progress.
+
+## 12.2 Planned versus actual
+
+Show the difference between:
+
+- Planned duration.
+- Actual recorded duration.
+- Estimated duration.
+- Remaining work.
+
+## 12.3 Focus analytics
+
+Display:
+
+- Total recorded focus time.
+- Focus sessions.
+- Average session duration.
+- Focus trends.
+- Study versus coding time.
+
+## 12.4 Distraction analytics
+
+Display only explicitly recorded distractions.
+
+Break categories down by:
+
+- Phone/social media.
+- Unexpected work.
+- Conversation.
+- Tiredness.
+- Other.
+
+Never classify missing data as distraction.
+
+## 12.5 Learning analytics
+
+Display:
+
+- Subject-wise progress.
+- Topics studied.
+- Topics completed.
+- Pending revisions.
+- Practice history.
+
+## 12.6 Consistency and trends
+
+Display:
+
+- Study consistency.
+- Goal completion trends.
+- Weekly activity patterns.
+- Monthly progress.
+- Revision consistency.
+
+Use evidence from saved records.
+
+## 12.7 Chart requirements
+
+Use Recharts.
+
+Suitable charts:
+
+- Bar chart for planned versus actual time.
+- Line chart for focus trends.
+- Donut or pie chart for activity categories.
+- Subject-wise progress chart.
+- Calendar heatmap where appropriate.
+
+Use the established pastel palette.
+
+Provide readable labels and tooltips.
+
+Charts must resize correctly on mobile.
+
+## 12.8 Analytics empty states
+
+For a new user:
+
+- Explain what the chart will show.
+- Explain which activities need to be recorded.
+- Avoid displaying fake values.
+- Do not show fabricated trends.
+
+Clearly distinguish:
+
+- Planned time.
+- Recorded focus time.
+- Break time.
+- Distraction time.
+- Untracked time.
+
+---
+
+# 13. SCREEN 7 — DAILY REVIEW
+
+Build a dedicated daily review experience.
+
+The user should be able to review the day without feeling judged.
+
+## 13.1 Review entry
+
+Display:
+
+- Selected date.
+- Planned activities.
+- Completed activities.
+- Unfinished activities.
+- Recorded focus time.
+- Recorded distractions.
+
+## 13.2 Review questions
+
+Ask:
+
+1. What did you complete today?
+2. What remained unfinished?
+3. Why were some tasks postponed?
+4. What difficulties did you face?
+5. How was your focus today?
+6. What should change tomorrow?
+
+Use conversational input fields.
+
+Allow optional answers.
+
+## 13.3 AI daily conclusion
+
+Generate a summary based on actual activity records and user answers.
+
+Include:
+
+- Planned versus actual work.
+- Completed activities.
+- Unfinished activities.
+- Learning progress.
+- Focus duration.
+- Recorded distractions.
+- Strengths.
+- Challenges.
+- Tomorrow's suggestions.
+- A supportive message.
+
+The AI must not invent reasons for incomplete tasks.
+
+If the user did not provide a reason, state that the reason is unknown.
+
+## 13.4 Review history
+
+Allow users to:
+
+- View previous reviews.
+- Edit their reflections.
+- Compare days.
+- Open tomorrow's suggestions.
+
+Save each review persistently.
+
+---
+
+# 14. SCREEN 8 — PROFILE & SETTINGS
+
+Create an organised settings page with clear sections.
+
+## 14.1 Personal details
+
+Fields:
+
+- Name.
+- Email where editable.
+- College/workplace.
+- Education.
+- Course.
+- Branch.
+- Academic year.
+- Semester.
+
+## 14.2 Daily routine
+
+Fields:
+
+- Wake-up time.
+- Sleep time.
+- College/work timings.
+- Commute.
+- Meal timings.
+- Preferred personal time.
+- Weekly commitments.
+
+## 14.3 Goals
+
+Manage:
+
+- Academic goals.
+- DSA goals.
+- Coding goals.
+- Project goals.
+- Internship goals.
+- Placement goals.
+- Personal goals.
+
+## 14.4 Study preferences
+
+Manage:
+
+- Preferred study hours.
+- Focus session length.
+- Break duration.
+- Revision frequency.
+- Learning preferences.
+
+## 14.5 AI preferences
+
+Manage:
+
+- AI suggestions.
+- Scheduling preferences.
+- Planning questions.
+- Historical context usage.
+- Suggestion frequency.
+
+Users must be able to correct AI assumptions and manage preferences.
+
+## 14.6 Calendar settings
+
+Display:
+
+- Google Calendar connection status.
+- Connect button.
+- Disconnect button.
+- Last successful sync.
+- Sync errors.
+
+Do not show a connected state without successful authorization.
+
+## 14.7 Theme settings
+
+Provide:
+
+- Light.
+- Dark.
+- System preference if supported.
+
+Persist the user's theme choice.
+
+## 14.8 Notification settings
+
+Allow users to configure:
+
+- Daily reminders.
+- Activity reminders.
+- Revision reminders.
+- Daily review reminders.
+
+Only show notification options that are genuinely supported.
+
+## 14.9 Account management
+
+Provide:
+
+- Logout.
+- Data export.
+- Account deletion.
+
+Require confirmation for destructive actions.
+
+---
+
+# 15. AI MEMORY AND PERSONALISATION SYSTEM
+
+Implement a structured, user-specific memory system.
+
+Do not treat all historical information as one unstructured text field.
+
+Separate memory into categories.
+
+## 15.1 Personal memory
+
+Store:
+
+- Daily routine.
+- Sleep preferences.
+- Wake-up time.
+- Goals.
+- Study preferences.
+- Personal scheduling constraints.
+
+## 15.2 Learning memory
+
+Store:
+
+- Subjects.
+- Topics studied.
+- Resources.
+- Notes.
+- Problems solved.
+- Understanding ratings.
+- Revision needs.
+
+## 15.3 Behaviour memory
+
+Store:
+
+- Actual task durations.
+- Focus patterns.
+- Recorded distractions.
+- Recurring scheduling difficulties.
+- User corrections.
+
+## 15.4 Planning memory
+
+Store:
+
+- Previous schedules.
+- Approved proposals.
+- Completed activities.
+- Postponed activities.
+- Rescheduled activities.
+- User-provided reasons.
+
+## 15.5 Memory rules
+
+1. Store confirmed information.
+2. Distinguish facts from assumptions.
+3. Do not invent user preferences.
+4. Allow users to correct inaccurate information.
+5. Use historical duration as guidance, not a permanent rule.
+6. Update behaviour memory from confirmed activity records.
+7. Keep memory private to the authenticated user.
+8. Do not expose one user's history to another user.
+9. Avoid repeatedly asking questions already answered.
+10. Do not silently change the user's routine based on AI assumptions.
+
+---
+
+# 16. GOOGLE CALENDAR INTEGRATION
+
+Prepare a secure, optional Google Calendar integration.
+
+## Read functionality
+
+When authorized, retrieve:
+
+- Calendar events.
+- Event dates.
+- Start times.
+- End times.
+- Busy periods.
+
+Use those events when checking schedule availability.
+
+## Write functionality
+
+Only create or update events after the user approves the schedule and explicitly permits the calendar action.
+
+## Mandatory safeguards
+
+1. Use secure OAuth.
+2. Request minimum necessary permissions.
+3. Keep credentials out of frontend code.
+4. Store tokens securely using supported backend facilities.
+5. Associate external Google event IDs with internal records.
+6. Prevent duplicate events.
+7. Detect external changes.
+8. Handle token expiration and refresh.
+9. Allow disconnection.
+10. Do not delete external events without explicit permission.
+11. Do not create events from unapproved proposals.
+12. Report sync failures honestly.
+
+If credentials are unavailable, show a clear configuration state.
+
+Do not create a fake Google Calendar connection.
+
+---
+
+# 17. DATABASE DESIGN
+
+Use Bolt Database as the primary persistent database.
+
+First inspect its supported schema, authentication, access-control and server-side capabilities.
+
+Design the data model to support the following entities.
+
+## 17.1 Users and profiles
+
+**profiles**
+
+- id
+- user_id
+- full_name
+- email
+- college
+- course
+- branch
+- academic_year
+- semester
+- created_at
+- updated_at
+
+## 17.2 Preferences and routine
+
+**user_settings**
+
+- id
+- user_id
+- theme
+- focus_duration
+- break_duration
+- reminder_preferences
+- ai_preferences
+- created_at
+- updated_at
+
+**routines**
+
+- id
+- user_id
+- wake_time
+- sleep_time
+- college_start
+- college_end
+- commute_duration
+- preferred_personal_time
+- created_at
+- updated_at
+
+**availability**
+
+- id
+- user_id
+- day_of_week
+- start_time
+- end_time
+- availability_type
+
+## 17.3 Goals and learning
+
+**goals**
+
+- id
+- user_id
+- title
+- description
+- category
+- priority
+- target_date
+- status
+- created_at
+- updated_at
+
+**subjects**
+
+- id
+- user_id
+- name
+- description
+- priority
+- status
+- created_at
+- updated_at
+
+**topics**
+
+- id
+- user_id
+- subject_id
+- title
+- difficulty
+- learning_status
+- revision_required
+- created_at
+- updated_at
+
+**study_records**
+
+- id
+- user_id
+- subject_id
+- topic_id
+- resource_name
+- resource_url
+- planned_duration
+- actual_duration
+- notes
+- problems_solved
+- understanding_rating
+- revision_required
+- learning_status
+- studied_at
+- created_at
+- updated_at
+
+## 17.4 Scheduling and activities
+
+**daily_plans**
+
+- id
+- user_id
+- plan_date
+- status
+- approved_at
+- created_at
+- updated_at
+
+**schedule_proposals**
+
+- id
+- user_id
+- plan_date
+- proposal_data
+- status
+- explanation
+- created_at
+- updated_at
+
+**activities**
+
+- id
+- user_id
+- daily_plan_id
+- title
+- description
+- category
+- start_time
+- end_time
+- planned_duration
+- actual_duration
+- priority
+- status
+- is_fixed
+- subject_id
+- goal_id
+- created_at
+- updated_at
+
+**activity_logs**
+
+- id
+- user_id
+- activity_id
+- action
+- timestamp
+- notes
+
+## 17.5 Tracking and review
+
+**focus_sessions**
+
+- id
+- user_id
+- activity_id
+- started_at
+- paused_at
+- ended_at
+- duration
+- status
+- created_at
+
+**distractions**
+
+- id
+- user_id
+- activity_id
+- category
+- started_at
+- ended_at
+- duration
+- reason
+- created_at
+
+**daily_reviews**
+
+- id
+- user_id
+- review_date
+- answers
+- ai_summary
+- tomorrow_suggestions
+- created_at
+- updated_at
+
+## 17.6 Memory and calendar
+
+**ai_memory**
+
+- id
+- user_id
+- memory_category
+- memory_content
+- confidence
+- source
+- created_at
+- updated_at
+
+**calendar_events**
+
+- id
+- user_id
+- activity_id
+- external_event_id
+- provider
+- sync_status
+- last_synced_at
+- created_at
+- updated_at
+
+### Database rules
+
+- Use stable primary keys.
+- Use appropriate foreign keys.
+- Associate records with their owner.
+- Validate required fields.
+- Prevent invalid time ranges.
+- Use consistent timestamps.
+- Add appropriate indexes.
+- Prevent duplicate records where necessary.
+- Handle deleted or archived records consistently.
+- Enforce user ownership using supported access-control mechanisms.
+
+Never use unrestricted public access to private user data.
+
+Never expose privileged database credentials in frontend code.
+
+If the platform requires a different schema or access-control implementation, adapt the design while preserving the same data relationships and security requirements.
+
+---
+
+# 18. CODE ARCHITECTURE
+
+Use modular, maintainable code.
+
+Suggested structure:
+
+```text
+src/
+  components/
+    common/
+    navigation/
+    home/
+    my-day/
+    study-planner/
+    analytics/
+    profile/
+    auth/
+
+  pages/
+    SignIn.tsx
+    Register.tsx
+    ForgotPassword.tsx
+    Onboarding.tsx
+    Home.tsx
+    MyDay.tsx
+    StudyPlanner.tsx
+    Analytics.tsx
+    ProfileSettings.tsx
+    DailyReview.tsx
+    ScheduleProposal.tsx
+
+  services/
+    auth.ts
+    database.ts
+    ai.ts
+    scheduling.ts
+    analytics.ts
+    calendar.ts
+    tracking.ts
+
+  hooks/
+  contexts/
+  types/
+  utils/
+  styles/
+
+```
+
+Adapt the structure to the existing project when appropriate.
+
+### Architecture rules
+
+Separate:
+
+- UI components.
+- Business logic.
+- Database operations.
+- AI operations.
+- Scheduling validation.
+- Analytics calculations.
+- Calendar operations.
+- Authentication.
+
+Use reusable components.
+
+Avoid enormous page components.
+
+Use TypeScript types for records and API responses.
+
+Avoid duplicating logic across screens.
+
+---
+
+# 19. FUNCTIONALITY AND INTERACTION REQUIREMENTS
+
+Every visible control must have a defined action.
+
+Examples:
+
+| Control | Expected behaviour |
+|---|---|
+| Navigation item | Opens the correct screen |
+| Add activity | Opens a working activity form |
+| Edit | Opens an editable record |
+| Delete | Confirms and deletes the selected record |
+| Save | Validates and persists changes |
+| Start timer | Starts a persistent focus session |
+| Pause timer | Records the pause |
+| Resume timer | Continues the session |
+| Finish timer | Saves the completed session |
+| Approve schedule | Saves the approved schedule |
+| Regenerate | Generates a new proposal |
+| Add learning record | Saves a learning entry |
+| Add revision | Creates a revision task |
+| Theme switch | Changes the entire application theme |
+| Calendar connect | Starts the configured OAuth flow |
+| Logout | Ends the authenticated session |
+
+Do not leave decorative buttons that appear functional but do nothing.
+
+If a feature requires unavailable credentials, display an honest disabled or configuration state.
+
+---
+
+# 20. SECURITY AND ERROR HANDLING
+
+Implement:
+
+- Authentication validation.
+- User ownership checks.
+- Database error handling.
+- AI API error handling.
+- Calendar authorization errors.
+- Network error states.
+- Form validation.
+- Duplicate submission protection.
+- Safe retry behaviour.
+- Session recovery.
+- Confirmation before destructive actions.
+
+Never:
+
+- Hardcode API keys.
+- Expose privileged credentials.
+- Store passwords manually.
+- Trust frontend checks as the only security mechanism.
+- Show fake success messages.
+- Pretend failed operations succeeded.
+- Expose another user's personal information.
+- Save unvalidated AI output directly as an approved schedule.
+
+---
+
+# 21. RESPONSIVE DESIGN REQUIREMENTS
+
+Build mobile-first.
+
+Test at these widths:
+
+- 320px.
+- 375px.
+- 393px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px.
+
+## Mobile
+
+- Single-column layout.
+- Compact header.
+- Fixed bottom navigation.
+- Stacked cards.
+- Readable typography.
+- Touch-friendly buttons.
+- Scrollable 24-hour timeline.
+- No horizontal overflow.
+- Appropriate safe spacing around the bottom navigation.
+
+## Tablet
+
+- Adaptive navigation.
+- Balanced card widths.
+- Flexible timeline layout.
+- Appropriate use of two-column layouts.
+
+## Desktop
+
+- Sidebar navigation.
+- Multi-column layouts where useful.
+- Expanded AI assistant and timeline.
+- Comfortable whitespace.
+- Consistent maximum content width.
+
+All five primary screens must work in both light and dark modes.
+
+---
+
+# 22. NEGATIVE FUNCTIONAL PROMPT
+
+Strictly do not implement the following:
+
+- Fake authentication.
+- Fake database persistence.
+- Fake AI responses presented as real AI.
+- Fake analytics.
+- Invented user activity.
+- Automatically completed tasks.
+- Automatically approved schedules.
+- Automatic Google Calendar writes.
+- Automatic deletion of calendar events.
+- Unverified calendar synchronization.
+- Unrequested social features.
+- A separate timer page.
+- A separate distraction page.
+- A marketing landing page.
+- Unnecessary navigation destinations.
+- Unnecessary database services.
+- Duplicate database tables.
+- Duplicate UI components.
+- Hardcoded personal routines.
+- Hardcoded sample statistics presented as user data.
+- Fake device monitoring.
+- Unnecessary permissions.
+- Unnecessary external integrations.
+- Unnecessary paid services.
+
+If an integration is not configured, show the actual configuration requirement instead of simulating success.
+
+---
+
+# 23. DEVELOPMENT PHASES
+
+IMPORTANT: Do not attempt to generate the entire application in one pass.
+
+Implement one phase at a time.
+
+Maintain a working project after each phase.
+
+## PHASE 0 — INSPECT EXISTING PROJECT
+
+- Inspect the current files.
+- Identify the existing framework.
+- Identify installed dependencies.
+- Identify existing components.
+- Identify the current database configuration.
+- Identify authentication capabilities.
+- Identify existing design assets.
+- Check whether the lotus logo exists.
+- Identify errors before changing code.
+
+Do not delete or overwrite existing working files unnecessarily.
+
+Report the findings and proposed implementation plan.
+
+## PHASE 1 — DESIGN SYSTEM AND APPLICATION SHELL
+
+Implement:
+
+- Lotus branding.
+- Typography.
+- Light theme.
+- Dark theme.
+- Colour tokens.
+- Reusable cards.
+- Buttons.
+- Inputs.
+- Navigation.
+- Desktop sidebar.
+- Mobile bottom navigation.
+- Responsive page layouts.
+- Empty states.
+- Loading states.
+
+Create the five primary screen shells.
+
+Prioritise My Day's visual hierarchy.
+
+Do not implement fake backend functionality.
+
+## PHASE 2 — AUTHENTICATION AND PROFILE SETUP
+
+Implement:
+
+- Registration.
+- Sign-in.
+- Password recovery where supported.
+- Route protection.
+- First-time onboarding.
+- Profile editing.
+- Routine configuration.
+- Goal management.
+
+Verify persistence.
+
+## PHASE 3 — DATABASE FOUNDATION
+
+Implement:
+
+- Database schema.
+- User ownership.
+- Relationships.
+- Validation.
+- Database service layer.
+- CRUD operations.
+- Error handling.
+
+Verify that records persist across refreshes and sessions.
+
+## PHASE 4 — MY DAY INTERFACE
+
+Implement:
+
+- Date selector.
+- Weekly navigation.
+- Daily overview.
+- AI conversation UI.
+- Schedule proposal UI.
+- Approval controls.
+- Complete 24-hour timeline.
+- Activity creation.
+- Activity details.
+- Editing and rescheduling.
+
+Use development fixtures only when necessary and label them clearly.
+
+Do not present fixture data as actual user records.
+
+## PHASE 5 — SCHEDULING ENGINE AND AI
+
+Implement:
+
+- AI provider interface.
+- Secure AI connection.
+- Context retrieval.
+- Clarification questions.
+- Schedule generation.
+- Conflict validation.
+- Duration estimation.
+- Proposal regeneration.
+- Approval workflow.
+- Schedule persistence.
+
+Test scheduling edge cases.
+
+## PHASE 6 — FOCUS AND DISTRACTION TRACKING
+
+Implement:
+
+- Focus timer.
+- Pause and resume.
+- Session persistence.
+- Manual time correction.
+- Session history.
+- Distraction recording.
+- Duration calculations.
+- Activity-linked tracking.
+
+## PHASE 7 — STUDY PLANNER
+
+Implement:
+
+- Subject management.
+- Topic management.
+- Learning records.
+- Resource links.
+- Notes.
+- Practice records.
+- Understanding ratings.
+- Revision tracking.
+- Connection with My Day.
+
+## PHASE 8 — ANALYTICS AND DAILY REVIEW
+
+Implement:
+
+- Daily analytics.
+- Weekly analytics.
+- Monthly analytics.
+- Yearly analytics.
+- Planned versus actual calculations.
+- Focus trends.
+- Distraction trends.
+- Subject-wise progress.
+- Daily review.
+- AI conclusion.
+- Review history.
+
+## PHASE 9 — GOOGLE CALENDAR
+
+Implement:
+
+- OAuth configuration.
+- Calendar reading.
+- Availability checks.
+- Approved event creation.
+- Event updates.
+- Duplicate protection.
+- External change detection.
+- Disconnect functionality.
+
+Do not claim the integration is complete until authorization and real event operations have been tested.
+
+## PHASE 10 — FINAL QUALITY ASSURANCE
+
+Test:
+
+- All navigation.
+- All five main screens.
+- Authentication.
+- Profile persistence.
+- Database operations.
+- User ownership.
+- Schedule conflicts.
+- Schedule approval.
+- Activity editing.
+- Focus timer.
+- Distraction logging.
+- Learning records.
+- Analytics.
+- Daily reviews.
+- Light mode.
+- Dark mode.
+- Mobile layouts.
+- Tablet layouts.
+- Desktop layouts.
+- Error states.
+- Missing configuration states.
+- Production build.
+
+Fix critical issues before reporting completion.
+
+---
+
+# 24. TOKEN AND DEVELOPMENT EFFICIENCY RULES
+
+This project must be developed efficiently.
+
+1. Inspect before modifying.
+2. Reuse existing code.
+3. Avoid rebuilding working screens.
+4. Do not generate duplicate components.
+5. Do not repeatedly redesign already approved sections.
+6. Avoid unnecessary package installations.
+7. Implement only the requested phase.
+8. Keep changes focused.
+9. Test after meaningful changes.
+10. Explain important architectural decisions.
+11. Do not introduce new integrations without approval.
+12. Preserve the established design system.
+13. Preserve previously working functionality.
+14. Avoid large unnecessary refactors.
+15. Ask before making destructive changes.
+
+If a phase is too large, divide it into smaller implementation steps.
+
+Do not proceed to the next phase until the current phase is stable.
+
+---
+
+# 25. DEFINITION OF DONE
+
+The application is not complete merely because all pages render.
+
+A feature is complete only when its intended interaction works and its data is handled correctly.
+
+FocusMitra is functionally complete when:
+
+- Users can register and sign in through the configured authentication system.
+- Profiles persist.
+- Routines can be edited.
+- Goals persist.
+- The AI can interpret planning requests when configured.
+- Schedule proposals can be generated.
+- Time constraints are validated.
+- Users can edit and approve proposals.
+- Approved schedules persist.
+- The 24-hour timeline displays correct data.
+- Activities can be edited and completed.
+- Focus sessions are recorded accurately.
+- Distractions are recorded explicitly.
+- Study records persist.
+- Revision tasks can be scheduled.
+- Daily reviews use actual data.
+- Analytics use actual historical records.
+- User-specific data remains private.
+- Google Calendar reads and writes approved events after authorization.
+- Light and dark themes work.
+- All primary screens are responsive.
+- No critical build or runtime errors remain.
+
+---
+
+# 26. FINAL INSTRUCTIONS TO BOLT
+
+Treat this specification as the permanent source of truth for FocusMitra.
+
+Do not reinterpret the product into a generic productivity dashboard.
+
+Preserve:
+
+- The exact five primary navigation sections.
+- The original lotus logo.
+- The pastel brand identity.
+- The established activity colour mapping.
+- The detailed icon system.
+- The complete 24-hour timeline.
+- The AI clarification workflow.
+- Human approval before schedule publishing.
+- Actual activity tracking.
+- Persistent learning history.
+- Honest analytics.
+- User-specific AI memory.
+- Mobile-first responsive design.
+
+**My Day must receive the highest implementation priority.**
+
+The application should feel like one coherent product, not a collection of unrelated templates.
+
+### STARTING INSTRUCTION
+
+Start with **PHASE 0 and PHASE 1 only**.
+
+First inspect the existing project and report:
+
+1. Current project structure.
+2. Existing framework and dependencies.
+3. Existing database and authentication configuration.
+4. Available assets, including the lotus logo.
+5. Existing functionality that must be preserved.
+6. Any blockers or missing configuration.
+7. Your exact Phase 1 implementation plan.
+
+Then implement the design system and application shell.
+
+Do not implement all backend integrations in the first generation.
+
+After completing Phase 1:
+
+1. List every file created.
+2. List every file modified.
+3. Explain the implemented screens and components.
+4. Report any missing assets or configuration.
+5. Confirm mobile and desktop responsiveness.
+6. Run the production build.
+7. Report all remaining errors honestly.
+8. Stop and wait for the next phase instruction.
+
+**Build FocusMitra carefully, consistently and incrementally. Functionality, reliability, visual quality and user trust are more important than generating a large amount of code in one attempt.**

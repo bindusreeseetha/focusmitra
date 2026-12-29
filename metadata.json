@@ -1,0 +1,6 @@
+{
+  "name": "FocusMitra",
+  "description": "An AI-powered pastel daily planner with a 24-hour timeline, focus timer, study journal, analytics, and evening daily reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
